@@ -2,11 +2,11 @@
 
 -- Crianças ficam sem e-mail **e não podem ser titulares de reserva**
 
---HOSPEDE
+-- 1. HOSPEDE
 insert into "Hospede" 
   (nome_completo, documento, data_nascimento, nacionalidade, email, telefone, cidade, estado, pais, data_cadastro, status)
 values
-  ('Davi Tomas da Silva', '702.663.376-78', '2006/12/23', 'Brasileiro','davi.tomas@estudante.iftm.edu.br','34991221218','Uberlandia','MG', 'Brasil','2026/11/25','Ativo');
+  ('Davi Tomas da Silva', '702.663.376-78', '2006/12/23', 'Brasileiro','davi.tomas@estudante.iftm.edu.br','34991221218','Uberlandia','MG', 'Brasil','2026/11/25','Ativo'),
   ('Marina Teixeira Alves', '986.987.973-00', '1971-01-12', 'Brasileira', 'marina.teixeira@estudante.iftm.edu.br', '48980085055', 'Florianopolis', 'SC', 'Brasil', '2026-02-15', 'Ativo'),
   ('Marcelo Silva Ramos', '645.568.151-77', '1979-03-11', 'Brasileiro', 'marcelo.silva@estudante.iftm.edu.br', '34998704936', 'Ituiutaba', 'MG', 'Brasil', '2026-06-03', 'Ativo'),
   ('Bianca Santos Andrade', '616.987.168-77', '1983-08-13', 'Brasileira', 'bianca.santos@yahoo.com.br', '41996476256', 'Curitiba', 'PR', 'Brasil', '2026-09-30', 'Ativo'),
@@ -69,10 +69,68 @@ values
   ('Bernardo Correia Pinto', '346.352.136-92', '1953-09-30', 'Brasileiro', 'bernardo.correia@estudante.iftm.edu.br', '34984310035', 'Ituiutaba', 'MG', 'Brasil', '2026-06-25', 'Ativo'),
   ('Bianca Cavalcanti', '732.840.934-78', '2015-04-15', 'Brasileira', NULL, '11985698681', 'Campinas', 'SP', 'Brasil', '2026-08-13', 'Ativo');
 
---RESERVA
+-- 2. CATEGORIA DAS UNIDADES
+INSERT INTO "Categoria_Unidade" (nome, descricao, capacidade, diaria_fixa) VALUES
+    ('Basico', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV', 2, 180.00),
+    ('Superior', 'Varanda, frigobar, ar-condicionado e TV', 3, 250.00),
+    ('Suíte Família', 'Dois ambientes, frigobar, ar-condicionado e TV', 5, 400.00),
+    ('Chalé', 'Área externa privativa, frigobar e ar-condicionado', 4, 450.00);
+
+-- 3. UNIDADE
+INSERT INTO "Unidade" (id_categoria, numero, andar, status, descricao)
+SELECT c.id_categoria, v.numero, v.andar, v.status, v.descricao
+FROM (VALUES
+    ('Basico', '101', 'Térreo', 'Ocupada', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
+    ('Basico', '102', 'Térreo', 'Disponível', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
+    ('Basico', '103', 'Térreo', 'Disponível', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
+    ('Basico', '104', 'Térreo', 'Em limpeza', 'Limpeza geral em andamento'),
+    ('Basico', '105', '1º andar', 'Ocupada', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
+    ('Basico', '106', '1º andar', 'Disponível', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
+    ('Basico', '107', '1º andar', 'Ocupada', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
+    ('Basico', '108', '1º andar', 'Inativa', 'Banheiro em reforma; unidade fora de operação'),
+    ('Superior', '201', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
+    ('Superior', '202', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
+    ('Superior', '203', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
+    ('Superior', '204', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
+    ('Superior', '205', '2º andar', 'Em manutenção', 'Ar-condicionado em conserto, aguardando peça'),
+    ('Superior', '206', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
+    ('Suíte Família', '301', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
+    ('Suíte Família', '302', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
+    ('Suíte Família', '303', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
+    ('Suíte Família', '304', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
+    ('Chalé', 'C01', 'Área externa', 'Ocupada', 'Área externa privativa, frigobar e ar-condicionado'),
+    ('Chalé', 'C02', 'Área externa', 'Disponível', 'Área externa privativa, frigobar e ar-condicionado')
+) AS v(categoria, numero, andar, status, descricao)
+JOIN "Categoria_Unidade" c ON c.nome = v.categoria
+ORDER BY v.numero;
+
+-- 4. FORMA DE PAGAMENTO
+INSERT INTO "Forma_pagamento" (nome, status) VALUES
+    ('PIX', 'Ativo'),
+    ('Cartão de crédito', 'Ativo'),
+    ('Cartão de débito', 'Ativo'),
+    ('Dinheiro', 'Ativo'),
+    ('Transferência', 'Ativo');
+
+-- 5. SERVIÇOS PRESTADOS
+-- preco_unitario é o preço atual, consumos em temporadas passadas guardam o preço da época
+INSERT INTO "Servico" (nome, detalhamento, preco_unitario, forma_pag, status) VALUES
+    ('Jantar', 'Jantar completo no restaurante da pousada, das 19h às 21h', 45.00, 'Por pessoa', 'Ativo'),
+    ('Lavanderia', 'Lavagem e secagem de roupas, entrega em até 24 horas', 18.00, 'Por Lavagem', 'Ativo'),
+    ('Transporte Aeroporto', 'Transporte entre o Aeroporto de Uberlândia e a pousada', 75.00, 'Por viagem', 'Ativo'),
+    ('Passeio Guiado', 'Passeio guiado por Uberlândia (Parque do Sabiá/Cachoeiras/Museu Municipal)', 40.00, 'Por pessoa', 'Ativo'),
+    ('Estacionamento Coberto', 'Vaga coberta durante toda a estadia', 12.50, 'Por dia', 'Ativo'),
+    ('Cama Extra', 'Cama adicional na unidade', 25.00, 'Por dia', 'Ativo'),
+    ('Frigobar - Água', 'Garrafa de água mineral 500 ml', 3.50, 'Por item', 'Ativo'),
+    ('Frigobar - Refrigerante', 'Lata de refrigerante 350 ml', 6.00, 'Por item', 'Ativo'),
+    ('Frigobar - Cerveja', 'Cerveja 355 ml', 12.00, 'Por item', 'Ativo'),
+    ('Frigobar - Salgado', 'Salgados fresco do dia', 6.00, 'Por item', 'Ativo'),
+    ('Aluguel de Patinete', 'Patinete elétrico para passeio pelo bairro (serviço suspenso)', 35.00, 'Por dia', 'Inativo');
+
+-- 6. RESERVA
 -- Só hóspedes com 18 anos ou mais aparecem como titulares 
--- As datas em geral devem bater com as unidades que forem,cadastradas depois em "Reserva_Unidade"(menor entrada e maior saída.)
--- So temos reservas apos a insersação de hospedes.
+-- As datas em geral devem bater com as unidades que forem cadastradas depois em "Reserva_Unidade" (menor entrada e maior saída.)
+-- So temos reservas apos a inserção de hospedes.
 INSERT INTO "Reserva"
     (id_hospede, data_reserva, data_entrada, data_saida, quantidade_adultos, quantidade_criancas, status)
 SELECT h.id_hospede, v.data_reserva::timestamp, v.data_entrada::date, v.data_saida::date, v.quantidade_adultos, v.quantidade_criancas, v.status
@@ -128,7 +186,7 @@ FROM (VALUES
 JOIN "Hospede" h ON h.documento = v.documento
 ORDER BY v.n;
 
---Reserva Unidade
+-- 7. RESERVA_UNIDADE
 -- data_entrada/data_saida da reserva = menor entrada e maior saída das unidades. Conforme as regras.
 -- preco_dia = diária base da categoria.
 -- Quando fizer a popularização não pode ter conflitos de data de reserva da unidade.
@@ -195,67 +253,9 @@ JOIN (SELECT id_reserva, ROW_NUMBER() OVER (ORDER BY id_reserva) AS n FROM "Rese
 JOIN "Unidade" u ON u.numero = v.numero
 ORDER BY v.n, v.numero;
 
---Unidade
-INSERT INTO "Unidade" (id_categoria, numero, andar, status, descricao)
-SELECT c.id_categoria, v.numero, v.andar, v.status, v.descricao
-FROM (VALUES
-    ('Basico', '101', 'Térreo', 'Ocupada', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
-    ('Basico', '102', 'Térreo', 'Disponível', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
-    ('Basico', '103', 'Térreo', 'Disponível', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
-    ('Basico', '104', 'Térreo', 'Em limpeza', 'Limpeza geral em andamento'),
-    ('Basico', '105', '1º andar', 'Ocupada', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
-    ('Basico', '106', '1º andar', 'Disponível', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
-    ('Basico', '107', '1º andar', 'Ocupada', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV'),
-    ('Basico', '108', '1º andar', 'Inativa', 'Banheiro em reforma; unidade fora de operação'),
-    ('Superior', '201', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
-    ('Superior', '202', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
-    ('Superior', '203', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
-    ('Superior', '204', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
-    ('Superior', '205', '2º andar', 'Em manutenção', 'Ar-condicionado em conserto, aguardando peça'),
-    ('Superior', '206', '2º andar', 'Disponível', 'Varanda, frigobar, ar-condicionado e TV'),
-    ('Suíte Família', '301', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
-    ('Suíte Família', '302', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
-    ('Suíte Família', '303', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
-    ('Suíte Família', '304', '3º andar', 'Disponível', 'Dois ambientes, frigobar, ar-condicionado e TV'),
-    ('Chalé', 'C01', 'Área externa', 'Ocupada', 'Área externa privativa, frigobar e ar-condicionado'),
-    ('Chalé', 'C02', 'Área externa', 'Disponível', 'Área externa privativa, frigobar e ar-condicionado')
-) AS v(categoria, numero, andar, status, descricao)
-JOIN "Categoria_Unidade" c ON c.nome = v.categoria
-ORDER BY v.numero;
-
---Categoria das unidades
-INSERT INTO "Categoria_Unidade" (nome, descricao, capacidade, diaria_fixa) VALUES
-    ('Basico', 'Cama de casal ou duas camas de solteiro, ar-condicionado e TV', 2, 180.00),
-    ('Superior', 'Varanda, frigobar, ar-condicionado e TV', 3, 250.00),
-    ('Suíte Família', 'Dois ambientes, frigobar, ar-condicionado e TV', 5, 400.00),
-    ('Chalé', 'Área externa privativa, frigobar e ar-condicionado', 4, 450.00);
-
---Forma de pagamento
-INSERT INTO "Forma_pagamento" (nome, status) VALUES
-    ('PIX', 'Ativo'),
-    ('Cartão de crédito', 'Ativo'),
-    ('Cartão de débito', 'Ativo'),
-    ('Dinheiro', 'Ativo'),
-    ('Transferência', 'Ativo');
-
---Serviços Prestados
---preco_unitario é o preço atual, consumos em temporadas passadas guardam o preço da época
-INSERT INTO "Servico" (nome, detalhamento, preco_unitario, forma_pag, status) VALUES
-    ('Jantar', 'Jantar completo no restaurante da pousada, das 19h às 21h', 45.00, 'Por pessoa', 'Ativo'),
-    ('Lavanderia', 'Lavagem e secagem de roupas, entrega em até 24 horas', 18.00, 'Por Lavagem', 'Ativo'),
-    ('Transporte Aeroporto', 'Transporte entre o Aeroporto de Uberlândia e a pousada', 75.00, 'Por viagem', 'Ativo'),
-    ('Passeio Guiado', 'Passeio guiado por Uberlândia (Parque do Sabiá/Cachoeiras/Museu Municipal)', 40.00, 'Por pessoa', 'Ativo'),
-    ('Estacionamento Coberto', 'Vaga coberta durante toda a estadia', 12.50, 'Por dia', 'Ativo'),
-    ('Cama Extra', 'Cama adicional na unidade', 25.00, 'Por dia', 'Ativo'),
-    ('Frigobar - Água', 'Garrafa de água mineral 500 ml', 3.50, 'Por item', 'Ativo'),
-    ('Frigobar - Refrigerante', 'Lata de refrigerante 350 ml', 6.00, 'Por item', 'Ativo'),
-    ('Frigobar - Cerveja', 'Cerveja 355 ml', 12.00, 'Por item', 'Ativo'),
-    ('Frigobar - Salgado', 'Salgados fresco do dia', 6.00, 'Por item', 'Ativo'),
-    ('Aluguel de Patinete', 'Patinete elétrico para passeio pelo bairro (serviço suspenso)', 35.00, 'Por dia', 'Inativo');
-
---Consumo
---Frigobar exclusivamente em suas devidas unidades (Superior, Suíte Família e Chalé)
---  unidade já ocupada = consumo da unidade.
+-- 8. CONSUMO
+-- Frigobar exclusivamente em suas devidas unidades (Superior, Suíte Família e Chalé)
+-- unidade já ocupada = consumo da unidade.
 -- NULL = consumo da reserva inteira
 INSERT INTO "Consumo" (id_reserva, id_reserva_unidade, id_servico, data_consumo, quantidade, preco_unitario, descricao)
 SELECT r.id_reserva, ru.id_reserva_unidade, s.id_servico, v.data_consumo::timestamp, v.quantidade, v.preco_unitario::numeric(10,2), v.descricao
@@ -367,9 +367,9 @@ LEFT JOIN "Unidade" u ON u.numero = v.unidade
 LEFT JOIN "Reserva_Unidade" ru ON ru.id_reserva = r.id_reserva AND ru.id_unidade = u.id_unidade
 ORDER BY v.n, v.data_consumo::timestamp;
 
---Valida Pagamentos
---  Peguei as regras da documetação sobre pagamentos, e defini as formas entre Confirmada,Finalizada,Cancelada e Pendente.
---  Confirmada, Em hospedagem, Finalizada e Não compareceu têm Sinal aprovado de pelo menos 20% das diárias 
+-- 9. PAGAMENTOS
+-- Peguei as regras da documetação sobre pagamentos, e defini as formas entre Confirmada,Finalizada,Cancelada e Pendente.
+-- Confirmada, Em hospedagem, Finalizada e Não compareceu têm Sinal aprovado de pelo menos 20% das diárias 
 -- Finalizada: sinal + parcial + final = diárias + serviços (saldo zero)
 -- Cancelada com 7 dias ou mais de antecedência: Estorno do sinal.
 -- Caso contrario com menos: sinal retido.
@@ -465,4 +465,3 @@ FROM (VALUES
 JOIN (SELECT id_reserva, ROW_NUMBER() OVER (ORDER BY id_reserva) AS n FROM "Reserva") r ON r.n = v.n
 JOIN "Forma_pagamento" f ON f.nome = v.forma
 ORDER BY v.n, v.data_pagamento::timestamp;
-
