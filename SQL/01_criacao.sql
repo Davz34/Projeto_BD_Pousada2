@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS "Hospede" (
-	"id_hospede" INTEGER NOT NULL,
+	"id_hospede" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"nome_completo" VARCHAR(128) NOT NULL,
 	"documento" VARCHAR(32) NOT NULL UNIQUE,
 	"data_nascimento" DATE NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS "Hospede" (
 );
 
 CREATE TABLE IF NOT EXISTS "Categoria_Unidade" (
-	"id_categoria" INTEGER NOT NULL,
+	"id_categoria" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"nome" VARCHAR(64) NOT NULL UNIQUE,
 	"descricao" VARCHAR(255),
 	"capacidade" INTEGER NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS "Categoria_Unidade" (
 );
 
 CREATE TABLE IF NOT EXISTS "Unidade" (
-	"id_unidade" INTEGER NOT NULL,
+	"id_unidade" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"id_categoria" INTEGER NOT NULL,
 	"numero" VARCHAR(16) NOT NULL UNIQUE,
 	"andar" VARCHAR(32),
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS "Unidade" (
 );
 
 CREATE TABLE IF NOT EXISTS "Reserva" (
-	"id_reserva" INTEGER NOT NULL,
+	"id_reserva" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"id_hospede" INTEGER NOT NULL,
 	"data_reserva" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	"data_entrada" DATE NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS "Reserva" (
 );
 
 CREATE TABLE IF NOT EXISTS "Reserva_Unidade" (
-	"id_reserva_unidade" INTEGER NOT NULL,
+	"id_reserva_unidade" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"id_reserva" INTEGER NOT NULL,
 	"id_unidade" INTEGER NOT NULL,
 	"data_entrada" DATE NOT NULL,
@@ -57,14 +57,14 @@ CREATE TABLE IF NOT EXISTS "Reserva_Unidade" (
 );
 
 CREATE TABLE IF NOT EXISTS "Forma_pagamento" (
-	"id_forma" INTEGER NOT NULL,
+	"id_forma" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"nome" VARCHAR(64) NOT NULL UNIQUE,
 	"status" VARCHAR(16) NOT NULL DEFAULT 'Ativo',
 	PRIMARY KEY("id_forma")
 );
 
 CREATE TABLE IF NOT EXISTS "Pagamento" (
-	"id_pagamento" INTEGER NOT NULL,
+	"id_pagamento" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"id_reserva" INTEGER NOT NULL,
 	"id_forma" INTEGER NOT NULL,
 	"tipo" VARCHAR(16) NOT NULL,
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS "Pagamento" (
 );
 
 CREATE TABLE IF NOT EXISTS "Servico" (
-	"id_servico" INTEGER NOT NULL,
+	"id_servico" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"nome" VARCHAR(64) NOT NULL,
 	"detalhamento" VARCHAR(255),
 	"preco_unitario" NUMERIC(10,2) NOT NULL,
@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS "Servico" (
 );
 
 CREATE TABLE IF NOT EXISTS "Consumo" (
-	"id_consumo" INTEGER NOT NULL,
+	"id_consumo" INTEGER GENERATED ALWAYS AS IDENTITY NOT NULL,
 	"id_reserva" INTEGER NOT NULL,
 	"id_reserva_unidade" INTEGER,
 	"id_servico" INTEGER NOT NULL,
